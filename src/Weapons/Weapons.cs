@@ -95,7 +95,7 @@ internal sealed class Weapons
                 PickupKind.Firebombs => "firebomb",
                 _ => throw new InvalidOperationException($"Unexpected launcher {Selected}.")
             };
-            game.Play(sound, 0.5625f);
+            game.Play(sound, 0.5625f, original: sound == "grenade" ? "throw" : null);
             m_delay = 32;
         }
         if (this[Selected] == 0 || --m_ammo[Selected] > 0) return;
